@@ -148,6 +148,10 @@
       tags:
         - duplicati
 
+    - role: duplicati-collector
+      tags:
+        - duplicati-collector
+
     - role: emby
       tags:
         - emby

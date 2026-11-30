@@ -6,7 +6,9 @@ A release that contains any breaking change is a major release, so a new major v
 
 ## Unreleased
 
-Nothing yet.
+Added applications: Duplicati Collector.
+
+- role: duplicati-collector — Self-hosted Duplicati report collector (port 8210).
 
 ## v3.0.0 — 2026-11-25
 
