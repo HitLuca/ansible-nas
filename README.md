@@ -200,11 +200,12 @@ Ansible-NAS deploys any (or all) of the applications below. They are grouped the
 </details>
 
 <details>
-<summary><b>Other</b> (18)</summary>
+<summary><b>Other</b> (19)</summary>
 
 | Application | Description |
 | --- | --- |
 | [Bitwarden](https://github.com/dani-garcia/vaultwarden) | Password manager (technically Vaultwarden, a lightweight Rust implementation) |
+| [Chromaplate](https://github.com/HitLuca/chromaplate) | Turn flat, few-colour artwork into multi-material 3D-print plates |
 | [Firefly III](https://firefly-iii.org/) | Free and open source personal finance manager |
 | [Gotify](https://gotify.net/) | Self-hosted server for sending push notifications |
 | [Guacamole](https://guacamole.apache.org/) | Web based remote desktop gateway supporting VNC, RDP and SSH |

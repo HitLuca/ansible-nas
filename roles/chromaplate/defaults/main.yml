@@ -1,0 +1,21 @@
+---
+chromaplate_enabled: false
+chromaplate_available_externally: false
+
+# directories
+chromaplate_data_directory: "{{ docker_home }}/chromaplate"
+
+# network
+chromaplate_port: "8100"
+chromaplate_hostname: chromaplate
+
+# docker
+chromaplate_container_name: chromaplate
+chromaplate_image_name: hitluca94/chromaplate
+chromaplate_image_version: 0.2.0
+
+# specs
+chromaplate_memory: 2g
+
+# monitoring
+chromaplate_uptime_kuma_monitor: "{{ uptime_kuma_monitor_all_services | default(false) }}"
