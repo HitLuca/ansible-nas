@@ -92,6 +92,10 @@
       tags:
         - changedetection
 
+    - role: chromaplate
+      tags:
+        - chromaplate
+
     - role: cloudcmd
       tags:
         - cloudcmd
