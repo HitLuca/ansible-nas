@@ -239,6 +239,7 @@ Ansible-NAS deploys any (or all) of the applications below. They are grouped the
 | [Dozzle](https://dozzle.dev/) | Real-time log viewer for your Docker containers, in the browser |
 | [Duplicacy](https://duplicacy.com/) | Web UI for the Duplicacy cloud backup program, with lock-free deduplication backups to multiple providers |
 | [Duplicati](https://www.duplicati.com/) | For backing up your stuff |
+| [Duplicati Collector](https://github.com/HitLuca/duplicati-collector) | Self-hosted Duplicati report collector — receives HTTP reports, stores them in SQLite, and exposes a dashboard with live status, failure details and alerting. |
 | [healthchecks.io](https://healthchecks.io/) | Ensure your NAS is online and get notified otherwise |
 | [Krusader](https://krusader.org/) | Twin panel file management |
 | [Nebula Sync](https://github.com/lovelaze/nebula-sync) | Keep the configuration of multiple Pi-hole instances in sync |

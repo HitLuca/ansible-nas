@@ -1,0 +1,48 @@
+---
+duplicati_collector_enabled: false
+duplicati_collector_available_externally: false
+
+# directories
+duplicati_collector_data_directory: "{{ docker_home }}/duplicati-collector"
+
+# network
+duplicati_collector_port: 8210
+duplicati_collector_hostname: duplicati-collector
+
+# uid / gid
+duplicati_collector_user_id: "0"
+duplicati_collector_group_id: "0"
+
+# docker
+duplicati_collector_container_name: duplicati-collector
+duplicati_collector_image_name: hitluca94/duplicati-collector
+duplicati_collector_image_version: 0.2.0
+
+# specs
+duplicati_collector_memory: 1g
+
+# monitoring
+duplicati_collector_uptime_kuma_monitor: "{{ uptime_kuma_monitor_all_services | default(false) }}"
+
+# env vars
+duplicati_collector_report_token:
+duplicati_collector_alert_results: Error,Fatal
+duplicati_collector_gotify_enabled: "0"
+duplicati_collector_gotify_url:
+duplicati_collector_gotify_token:
+duplicati_collector_telegram_enabled: "0"
+duplicati_collector_telegram_bot_token:
+duplicati_collector_telegram_chat_id:
+duplicati_collector_smtp_enabled: "0"
+duplicati_collector_smtp_host:
+duplicati_collector_smtp_port: "587"
+duplicati_collector_smtp_user:
+duplicati_collector_smtp_pass:
+duplicati_collector_smtp_from:
+duplicati_collector_smtp_to:
+duplicati_collector_stale_hours: 24
+duplicati_collector_stale_check_seconds: 300
+duplicati_collector_weekly_digest: "off"
+duplicati_collector_weekly_digest_day: "0"
+duplicati_collector_duplicati_urls:
+duplicati_collector_log_level: INFO

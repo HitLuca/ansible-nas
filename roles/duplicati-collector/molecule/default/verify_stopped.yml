@@ -1,0 +1,20 @@
+---
+# This is a Hello World playbook to execute Ansible tests.
+
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - ansible.builtin.include_vars:
+        file: ../../defaults/main.yml
+
+    - name: Try and stop and remove Duplicati Collector
+      community.docker.docker_container:
+        name: "{{ duplicati_collector_container_name }}"
+        state: absent
+      register: result
+
+    - name: Check Duplicati Collector is stopped
+      ansible.builtin.assert:
+        that:
+          - not result.changed
