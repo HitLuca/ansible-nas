@@ -16,7 +16,7 @@ duplicati_collector_group_id: "0"
 # docker
 duplicati_collector_container_name: duplicati-collector
 duplicati_collector_image_name: hitluca94/duplicati-collector
-duplicati_collector_image_version: 0.1.2
+duplicati_collector_image_version: 0.2.0
 
 # specs
 duplicati_collector_memory: 1g
