@@ -1,0 +1,46 @@
+---
+- name: Start Chromaplate
+  block:
+    - name: Create Chromaplate Directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - "{{ chromaplate_data_directory }}"
+
+    - name: Chromaplate Docker Container
+      community.docker.docker_container:
+        name: "{{ chromaplate_container_name }}"
+        image: "{{ chromaplate_image_name }}:{{ chromaplate_image_version }}"
+        pull: true
+        volumes:
+          - "{{ chromaplate_data_directory }}:/app/out:rw"
+        ports:
+          - "{{ chromaplate_port }}:8000"
+        env:
+          TZ: "{{ ansible_nas_timezone }}"
+        restart_policy: unless-stopped
+        memory: "{{ chromaplate_memory }}"
+        labels:
+          traefik.enable: "{{ chromaplate_available_externally | string }}"
+          traefik.http.routers.chromaplate.rule: Host(`{{ chromaplate_hostname }}.{{ ansible_nas_domain }}`)
+          traefik.http.routers.chromaplate.tls.certresolver: letsencrypt
+          traefik.http.routers.chromaplate.tls.domains[0].main: "{{ ansible_nas_domain }}"
+          traefik.http.routers.chromaplate.tls.domains[0].sans: "*.{{ ansible_nas_domain }}"
+          traefik.http.services.chromaplate.loadbalancer.server.port: "8000"
+          kuma.chromaplate.http.name: Chromaplate
+          kuma.chromaplate.http.url: "{{ 'http://' ~ ansible_facts.default_ipv4.address ~ ':' ~ chromaplate_port if chromaplate_uptime_kuma_monitor else omit }}"
+          homepage.group: System Tools
+          homepage.name: Chromaplate
+          homepage.icon: chromaplate.png
+          homepage.href: http://{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['address'] }}:{{ chromaplate_port }}
+          homepage.description: Turn flat artwork into multi-material 3D-print plates
+  when: chromaplate_enabled is true
+
+- name: Stop Chromaplate
+  block:
+    - name: Stop Chromaplate
+      community.docker.docker_container:
+        name: "{{ chromaplate_container_name }}"
+        state: absent
+  when: chromaplate_enabled is false
