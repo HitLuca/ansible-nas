@@ -12,7 +12,7 @@ chromaplate_hostname: chromaplate
 # docker
 chromaplate_container_name: chromaplate
 chromaplate_image_name: hitluca94/chromaplate
-chromaplate_image_version: 0.3.0
+chromaplate_image_version: 0.4.0
 
 # specs
 chromaplate_memory: 2g
