@@ -6,7 +6,7 @@ A release that contains any breaking change is a major release, so a new major v
 
 ## Unreleased
 
-Added applications: Chromaplate.
+Added applications: Chromaplate, Duplicati Collector.
 
 ## v3.0.0 — 2026-11-25
 

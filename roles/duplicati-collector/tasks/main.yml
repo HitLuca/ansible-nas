@@ -1,0 +1,57 @@
+---
+- name: Start Duplicati Collector
+  block:
+    - name: Check Duplicati Collector report token is set
+      ansible.builtin.assert:
+        that: duplicati_collector_report_token | length > 0
+        fail_msg: >-
+          duplicati_collector_report_token is required. Generate one with
+          echo "base64:$(openssl rand -base64 32)" and set it in your inventory.
+
+    - name: Create Duplicati Collector Directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - "{{ duplicati_collector_data_directory }}"
+
+    - name: Duplicati Collector Docker Container
+      community.docker.docker_container:
+        name: "{{ duplicati_collector_container_name }}"
+        image: "{{ duplicati_collector_image_name }}:{{ duplicati_collector_image_version }}"
+        pull: true
+        volumes:
+          - "{{ duplicati_collector_data_directory }}:/data:rw"
+        ports:
+          - "{{ duplicati_collector_port }}:8080"
+        env:
+          TZ: "{{ ansible_nas_timezone }}"
+          PUID: "{{ duplicati_collector_user_id | string }}"
+          PGID: "{{ duplicati_collector_group_id | string }}"
+          REPORT_TOKEN: "{{ duplicati_collector_report_token }}"
+          DATA_DIR: /data
+        restart_policy: unless-stopped
+        memory: "{{ duplicati_collector_memory }}"
+        labels:
+          traefik.enable: "{{ duplicati_collector_available_externally | string }}"
+          traefik.http.routers.duplicati-collector.rule: Host(`{{ duplicati_collector_hostname }}.{{ ansible_nas_domain }}`)
+          traefik.http.routers.duplicati-collector.tls.certresolver: letsencrypt
+          traefik.http.routers.duplicati-collector.tls.domains[0].main: "{{ ansible_nas_domain }}"
+          traefik.http.routers.duplicati-collector.tls.domains[0].sans: "*.{{ ansible_nas_domain }}"
+          traefik.http.services.duplicati-collector.loadbalancer.server.port: "8080"
+          kuma.duplicati-collector.http.name: Duplicati Collector
+          kuma.duplicati-collector.http.url: "{{ 'http://' ~ ansible_facts.default_ipv4.address ~ ':' ~ duplicati_collector_port if duplicati_collector_uptime_kuma_monitor else omit }}"
+          homepage.group: System Tools
+          homepage.name: Duplicati Collector
+          homepage.icon: duplicati-collector.png
+          homepage.href: http://{{ hostvars[inventory_hostname]['ansible_default_ipv4']['address'] }}:{{ duplicati_collector_port }}
+          homepage.description: Duplicati report collector
+  when: duplicati_collector_enabled is true
+
+- name: Stop Duplicati Collector
+  block:
+    - name: Stop Duplicati Collector
+      community.docker.docker_container:
+        name: "{{ duplicati_collector_container_name }}"
+        state: absent
+  when: duplicati_collector_enabled is false
