@@ -1,8 +1,15 @@
 ---
-- name: Set login banner
+- name: Set custom login banner
+  ansible.builtin.copy:
+    content: "{{ ansible_nas_motd }}"
+    dest: /etc/motd
+  when: ansible_nas_motd | length > 0
+
+- name: Set default login banner
   ansible.builtin.copy:
     src: motd.txt
     dest: /etc/motd
+  when: ansible_nas_motd | length == 0
 
 - name: Update apt-cache
   ansible.builtin.apt:

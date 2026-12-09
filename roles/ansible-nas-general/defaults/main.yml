@@ -2,6 +2,9 @@
 # Sets the hostname of your Ansible NAS
 ansible_nas_hostname: ansible-nas
 
+# Login banner; set per host in the inventory to personalize it, leave empty for the default
+ansible_nas_motd: ""
+
 # Update all apt packages when playbook is run
 keep_packages_updated: false
 
