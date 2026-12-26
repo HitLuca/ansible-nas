@@ -96,6 +96,10 @@
       tags:
         - chromaplate
 
+    - role: cleanuparr
+      tags:
+        - cleanuparr
+
     - role: cloudcmd
       tags:
         - cloudcmd

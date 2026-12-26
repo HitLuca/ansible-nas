@@ -94,11 +94,12 @@ Ansible-NAS deploys any (or all) of the applications below. They are grouped the
 </details>
 
 <details>
-<summary><b>Download Tools</b> (18)</summary>
+<summary><b>Download Tools</b> (19)</summary>
 
 | Application | Description |
 | --- | --- |
 | [Bazarr](https://github.com/morpheus65535/bazarr) | Companion to Radarr and Sonarr for downloading subtitles |
+| [Cleanuparr](https://github.com/Cleanuparr/Cleanuparr) | Automated cleanup and maintenance for your *arr download queue |
 | [Deluge](https://dev.deluge-torrent.org/) | Lightweight, cross-platform BitTorrent client |
 | [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) | Proxy server to bypass Cloudflare and DDoS-GUARD protection |
 | [Jackett](https://github.com/Jackett/Jackett) | API support for your favourite torrent trackers |
