@@ -1,0 +1,26 @@
+---
+cleanuparr_enabled: false
+cleanuparr_available_externally: false
+
+# directories
+cleanuparr_data_directory: "{{ docker_home }}/cleanuparr"
+cleanuparr_download_directory: "{{ downloads_root }}"
+
+# network
+cleanuparr_port: "11011"
+cleanuparr_hostname: cleanuparr
+
+# uid / gid
+cleanuparr_user_id: "0"
+cleanuparr_group_id: "0"
+
+# docker
+cleanuparr_container_name: cleanuparr
+cleanuparr_image_name: ghcr.io/cleanuparr/cleanuparr
+cleanuparr_image_version: 2.11.5
+
+# specs
+cleanuparr_memory: 1g
+
+# monitoring
+cleanuparr_uptime_kuma_monitor: "{{ uptime_kuma_monitor_all_services | default(false) }}"
