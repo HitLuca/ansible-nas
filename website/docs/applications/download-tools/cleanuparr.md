@@ -19,6 +19,7 @@ If you want to access Cleanuparr externally, set `cleanuparr_available_externall
 | Variable | Default | Description |
 | --- | --- | --- |
 | `cleanuparr_data_directory` | `{{ docker_home }}/cleanuparr` | Configuration storage |
+| `cleanuparr_download_directory` | `{{ downloads_root }}` | Downloads share, mounted at `/downloads` for orphaned-file cleanup |
 | `cleanuparr_port` | `11011` | Web UI port |
 | `cleanuparr_hostname` | `cleanuparr` | Container hostname |
 | `cleanuparr_user_id` | `"0"` | Host user ID the container runs as |

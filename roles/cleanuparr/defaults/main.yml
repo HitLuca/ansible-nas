@@ -4,6 +4,7 @@ cleanuparr_available_externally: false
 
 # directories
 cleanuparr_data_directory: "{{ docker_home }}/cleanuparr"
+cleanuparr_download_directory: "{{ downloads_root }}"
 
 # network
 cleanuparr_port: "11011"
