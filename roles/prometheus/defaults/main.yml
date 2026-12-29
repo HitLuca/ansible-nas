@@ -48,5 +48,8 @@ prometheus_speedtest_collection_interval: 1h
 # uncomment to scrape metrics from HomeAssistant. You'll need a long lived access token.
 # prometheus_hass_long_lived_access_token: addfasdfasdf
 
+# Uptime Kuma Prometheus API key (Settings > API Keys). Empty disables the uptime_kuma scrape job.
+prometheus_uptime_kuma_api_key: ""
+
 # monitoring
 prometheus_uptime_kuma_monitor: "{{ uptime_kuma_monitor_all_services | default(false) }}"

@@ -67,3 +67,16 @@ scrape_configs:
       - targets: [
                     "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['address'] }}:8123"
                  ]
+{% if prometheus_uptime_kuma_api_key | default("") | length > 0 %}
+
+  # Uptime Kuma's API key is sent as an HTTP basic auth password with an empty username.
+  - job_name: "uptime_kuma"
+    metrics_path: /metrics
+    basic_auth:
+      username: ""
+      password: "{{ prometheus_uptime_kuma_api_key }}"
+    static_configs:
+      - targets: [
+                    "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['address'] }}:{{ uptime_kuma_port }}"
+                 ]
+{% endif %}
