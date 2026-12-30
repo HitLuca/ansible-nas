@@ -66,6 +66,15 @@
       "prHeader": "{{#if (containsString (toJSON (distinct (lookupArray upgrades 'packageFile'))) ',')}}Affected roles: {{#each (distinct (lookupArray upgrades 'packageFile'))}}{{replace '^roles/([^/]+)/.*$' '$1' this}}{{#unless @last}}, {{/unless}}{{/each}}\n\n{{/if}}"
     },
     {
+      "description": "My own images (duplicati-collector, chromaplate, ...) go first and never wait behind the PR limits",
+      "matchPackageNames": [
+        "hitluca94/**"
+      ],
+      "prPriority": 10,
+      "prHourlyLimit": 0,
+      "prConcurrentLimit": 0
+    },
+    {
       "description": "Date-tagged images parse as a bare year under docker versioning",
       "matchPackageNames": [
         "homebridge/homebridge"
