@@ -26,6 +26,9 @@
           N8N_BASIC_AUTH_ACTIVE: "true"
           N8N_BASIC_AUTH_USER: "{{ n8n_basic_auth_user }}"
           N8N_BASIC_AUTH_PASSWORD: "{{ n8n_basic_auth_password }}"
+          N8N_SECURE_COOKIE: "{{ n8n_secure_cookie | string }}"
+          N8N_EDITOR_BASE_URL: "{{ n8n_base_url }}"
+          N8N_WEBHOOK_URL: "{{ n8n_base_url }}"
         labels:
           traefik.enable: "{{ n8n_available_externally | string }}"
           traefik.http.routers.n8n.rule: Host(`{{ n8n_hostname }}.{{ ansible_nas_domain }}`)

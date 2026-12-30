@@ -3,9 +3,11 @@ n8n_enabled: false
 n8n_available_externally: false
 n8n_port: 5678
 n8n_hostname: n8n
+n8n_base_url: "{{ ('https://' ~ n8n_hostname ~ '.' ~ ansible_nas_domain) if n8n_available_externally else ('http://' ~ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['address'] ~ ':' ~ n8n_port) }}"
 n8n_data_directory: "{{ docker_home }}/n8n"
 n8n_basic_auth_user: n8n_user
 n8n_basic_auth_password: ""
+n8n_secure_cookie: false
 n8n_container_name: n8n
 n8n_image_name: docker.n8n.io/n8nio/n8n
 n8n_image_version: 2.48.4
